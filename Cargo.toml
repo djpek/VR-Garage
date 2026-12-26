@@ -1,0 +1,21 @@
+[package]
+name = "vr-garage"
+version = "0.1.0"
+edition = "2021"
+description = "One place to get the Quest, the streamer, SteamVR and Le Mans Ultimate talking over USB"
+license = "Apache-2.0"
+authors = ["Dj vrYT"]
+repository = "https://github.com/djpek/VR-Garage"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "x11", "wayland", "default_fonts"] }
+egui = "0.31"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
